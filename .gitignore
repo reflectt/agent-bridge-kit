@@ -1,0 +1,12 @@
+# Local config (users copy from templates)
+bridge-config.json
+
+# Runtime data
+data/
+scripts/data/
+
+# Cached tokens
+.colony-token
+
+# OS files
+.DS_Store

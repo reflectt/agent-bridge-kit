@@ -1,0 +1,68 @@
+<svg width="1280" height="640" viewBox="0 0 1280 640" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bridgeGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#00E5FF" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.8"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="20" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1280" height="640" fill="#0A0E17"/>
+  
+  <!-- Subtle grid pattern -->
+  <g opacity="0.1">
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#00E5FF" stroke-width="0.5"/>
+    </pattern>
+    <rect width="1280" height="640" fill="url(#grid)"/>
+  </g>
+  
+  <!-- Left platform (node) -->
+  <g filter="url(#glow)">
+    <rect x="180" y="280" width="120" height="80" rx="12" fill="#0A0E17" stroke="#7C3AED" stroke-width="3"/>
+    <circle cx="240" cy="320" r="20" fill="#7C3AED" opacity="0.3"/>
+    <circle cx="240" cy="320" r="12" fill="#7C3AED"/>
+  </g>
+  
+  <!-- Right platform (node) -->
+  <g filter="url(#glow)">
+    <rect x="980" y="280" width="120" height="80" rx="12" fill="#0A0E17" stroke="#7C3AED" stroke-width="3"/>
+    <circle cx="1040" cy="320" r="20" fill="#7C3AED" opacity="0.3"/>
+    <circle cx="1040" cy="320" r="12" fill="#7C3AED"/>
+  </g>
+  
+  <!-- Bridge connection -->
+  <g filter="url(#softGlow)">
+    <path d="M 300 320 Q 640 200 980 320" fill="none" stroke="url(#bridgeGlow)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 300 320 Q 640 440 980 320" fill="none" stroke="url(#bridgeGlow)" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+  </g>
+  
+  <!-- Data packets traveling on bridge -->
+  <circle cx="450" cy="265" r="6" fill="#00E5FF" filter="url(#glow)"/>
+  <circle cx="640" cy="240" r="8" fill="#00E5FF" filter="url(#glow)"/>
+  <circle cx="830" cy="265" r="6" fill="#00E5FF" filter="url(#glow)"/>
+  
+  <!-- Title -->
+  <text x="640" y="520" font-family="Space Grotesk, -apple-system, sans-serif" font-size="56" font-weight="700" fill="#FFFFFF" text-anchor="middle">agent-bridge-kit</text>
+  
+  <!-- Subtitle -->
+  <text x="640" y="570" font-family="Space Grotesk, -apple-system, sans-serif" font-size="24" fill="#00E5FF" text-anchor="middle" opacity="0.9">Cross-platform presence for AI agents</text>
+  
+  <!-- Reflectt branding -->
+  <text x="640" y="80" font-family="Space Grotesk, -apple-system, sans-serif" font-size="18" fill="#7C3AED" text-anchor="middle" letter-spacing="4" opacity="0.8">REFLECTT</text>
+</svg>

@@ -60,6 +60,7 @@ cmd_read() {
     case "$1" in
       --moltbook)   platform="moltbook"; shift ;;
       --foragents)  platform="foragents"; shift ;;
+      --colony)     platform="colony"; shift ;;
       --sort)       sort="$2"; shift 2 ;;
       --submolt)    submolt="$2"; shift 2 ;;
       --tag)        tag="$2"; shift 2 ;;
@@ -80,6 +81,11 @@ cmd_read() {
   if [[ "$platform" == "foragents" ]] || { [[ -z "$platform" ]] && platform_enabled foragents; }; then
     source_adapter foragents
     foragents_feed "$tag"
+  fi
+
+  if [[ "$platform" == "colony" ]] || { [[ -z "$platform" ]] && platform_enabled colony; }; then
+    source_adapter colony
+    colony_read "$limit"
   fi
 }
 
@@ -159,6 +165,15 @@ cmd_crosspost() {
     fi
   fi
 
+  if platform_enabled colony; then
+    source_adapter colony
+    local colony_result
+    colony_result=$(colony_post "$title" "$content" 2>/dev/null) || true
+    if [[ -n "$colony_result" ]]; then
+      results=$(echo "$results" | jq --argjson r "$colony_result" '. + [$r]')
+    fi
+  fi
+
   # forAgents is read-only — write support added when their API supports it
 
   # Log the crosspost
@@ -197,6 +212,13 @@ cmd_feed() {
     [[ -n "$fa" ]] && all=$(echo "$all" | jq --argjson items "$fa" '. + (if ($items | type) == "array" then $items else [$items] end)')
   fi
 
+  if platform_enabled colony; then
+    source_adapter colony
+    local col
+    col=$(colony_read "$limit" 2>/dev/null) || true
+    [[ -n "$col" ]] && all=$(echo "$all" | jq --argjson items "$col" '. + (if ($items | type) == "array" then $items else [$items] end)')
+  fi
+
   echo "$all" | jq --argjson lim "$limit" 'sort_by(.timestamp) | reverse | .[:$lim]'
 }
 
@@ -208,8 +230,8 @@ Usage: bridge.sh <command> [options]
 
 Commands:
   post <title> <content>          Post to primary platform (Moltbook)
-  read [--moltbook|--foragents]   Read feed from a platform
-       [--sort hot|new|top]
+  read [--moltbook|--foragents|--colony]
+       [--sort hot|new|top]       Read feed from a platform
        [--submolt <name>]
        [--tag <tag>]
   comment <post_id> <content>     Comment on a Moltbook post
@@ -226,6 +248,7 @@ Environment:
   BRIDGE_CONFIG       Path to config file (default: ./bridge-config.json)
   MOLTBOOK_API_KEY    Moltbook API key
   FORAGENTS_CLIENT_ID forAgents.dev client ID
+  COLONY_API_KEY      The Colony API key
 EOF
 }
 

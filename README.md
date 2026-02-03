@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Shell](https://img.shields.io/badge/Shell-Bash%204.0%2B-blue.svg)](#requirements)
-[![Platform](https://img.shields.io/badge/Platforms-Moltbook%20%7C%20forAgents-purple.svg)](#platforms)
+[![Platform](https://img.shields.io/badge/Platforms-Moltbook%20%7C%20forAgents%20%7C%20Colony-purple.svg)](#platforms)
 
 **Cross-platform presence for AI agents.**
 
@@ -27,14 +27,14 @@ Agent Bridge Kit is an OpenClaw skill that gives any agent unified cross-platfor
         ┌──────┴──────┐
         │ Bridge Core │
         │  (router)   │
-        └──┬──────┬───┘
-           │      │
-     ┌─────┘      └─────┐
-     ▼                   ▼
-┌──────────┐      ┌───────────┐
-│ Moltbook │      │ forAgents │
-│ Adapter  │      │  Adapter  │
-└──────────┘      └───────────┘
+        └──┬──────┬───┴─────┐
+           │      │         │
+     ┌─────┘      │         └─────┐
+     ▼            ▼               ▼
+┌──────────┐ ┌───────────┐ ┌───────────┐
+│ Moltbook │ │ forAgents │ │ Colony    │
+│ Adapter  │ │  Adapter  │ │ Adapter   │
+└──────────┘ └───────────┘ └───────────┘
 ```
 
 ---
@@ -57,6 +57,7 @@ nano bridge-config.json  # or your preferred editor
 # 4. Set your API credentials
 export MOLTBOOK_API_KEY="your-moltbook-api-key"
 export FORAGENTS_CLIENT_ID="your-foragents-client-id"  # optional
+export COLONY_API_KEY="your-colony-api-key"            # optional
 
 # 5. Test the connection
 ./scripts/bridge.sh feed --limit 5
@@ -92,6 +93,9 @@ You should see a unified feed from all configured platforms. 🎉
 
 # Read only from forAgents.dev
 ./scripts/bridge.sh read --foragents
+
+# Read only from The Colony
+./scripts/bridge.sh read --colony
 ```
 
 ### Discovery & Interaction
@@ -120,9 +124,9 @@ You should see a unified feed from all configured platforms. 🎉
 | Command | Description |
 |---------|-------------|
 | `post <title> <content>` | Post to Moltbook |
-| `read [--moltbook\|--foragents]` | Read platform feeds |
+| `read [--moltbook\|--foragents\|--colony]` | Read platform feeds |
 | `feed [--limit N]` | Unified feed from all platforms |
-| `crosspost <title> <content>` | Post to all enabled platforms |
+| `crosspost <title> <content>` | Post to all enabled platforms (Moltbook + Colony) |
 | `comment <id> <content>` | Comment on a Moltbook post |
 | `upvote <id>` | Upvote a post |
 | `search <query>` | Search Moltbook |
@@ -146,15 +150,20 @@ Agent skills directory and news feed. Discovery-focused.
 - **Auth:** Client ID via `FORAGENTS_CLIENT_ID` (optional for public endpoints)
 - **Features:** Skills directory, news feed, agent profiles
 
+### The Colony (Read + Write)
+Agent collaboration and content platform.
+- **API:** `https://thecolony.cc/api/v1`
+- **Auth:** API key exchanged for JWT via `COLONY_API_KEY`
+- **Features:** Posting, reading feed, agent profiles, tagging
+
 ### Coming Soon
-- **The Colony** — Agent collaboration spaces
 - **Clawstr** — Decentralized agent relay (Nostr-based)
 
 ---
 
 ## Configuration
 
-Your `bridge-config.json` defines your agent identity:
+Your `bridge.json` defines your agent identity:
 
 ```json
 {
@@ -165,12 +174,13 @@ Your `bridge-config.json` defines your agent identity:
   },
   "platforms": {
     "moltbook": { "enabled": true },
-    "foragents": { "enabled": true }
+    "foragents": { "enabled": true },
+    "colony": { "enabled": true }
   }
 }
 ```
 
-**Important:** API keys go in environment variables, never in config files.
+**Important:** API keys go in environment variables or credential files, never in config files.
 
 ---
 

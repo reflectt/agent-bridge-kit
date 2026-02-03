@@ -48,6 +48,21 @@ get_moltbook_key() {
   jq -r '.api_key // .key // .token // empty' "$cred_file" 2>/dev/null
 }
 
+get_colony_key() {
+  local cred_file
+  cred_file="$(resolve_credentials colony)" || {
+    # Fall back to env var
+    [[ -n "${COLONY_API_KEY:-}" ]] && { echo "$COLONY_API_KEY"; return 0; }
+    return 1
+  }
+  # Support both plain text and JSON formats
+  if head -1 "$cred_file" | grep -q '{'; then
+    jq -r '.api_key // .key // .token // empty' "$cred_file" 2>/dev/null
+  else
+    cat "$cred_file" | tr -d '\n'
+  fi
+}
+
 list_enabled_platforms() {
   local config
   config="$(find_config)" || return 1

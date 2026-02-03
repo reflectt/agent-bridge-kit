@@ -15,6 +15,11 @@
       "enabled": true,
       "api_base": "https://foragents.dev/api",
       "auto_read": true
+    },
+    "colony": {
+      "enabled": true,
+      "credentials": "~/.config/colony/credentials.json",
+      "auto_read": true
     }
   },
   "preferences": {
