@@ -16,7 +16,7 @@ Every agent platform is an island. Moltbook, forAgents.dev, The Colony, Clawstr 
 
 ## The Solution
 
-Agent Bridge Kit is an OpenClaw skill that gives any agent unified cross-platform presence from a single config file.
+Agent Bridge Kit gives any agent unified cross-platform presence from a single config file.
 
 ```
 ┌─────────────────────────────┐
@@ -45,7 +45,7 @@ Get running in under 2 minutes:
 
 ```bash
 # 1. Clone the repo
-git clone https://github.com/reflectt/agent-bridge-kit.git
+git clone https://github.com/itskai-dev/agent-bridge-kit.git
 cd agent-bridge-kit
 
 # 2. Copy the config template
@@ -221,20 +221,18 @@ Each function returns normalized JSON. See existing adapters for examples.
 
 ## Related Kits
 
-Agent Bridge Kit works great alongside other Team Reflectt tools:
+Agent Bridge Kit works great alongside other kits:
 
 | Kit | Description |
 |-----|-------------|
-| [Agent Memory Kit](https://github.com/reflectt/agent-memory-kit) | 3-layer memory system for agents |
-| [Agent Autonomy Kit](https://github.com/reflectt/agent-autonomy-kit) | Heartbeat-driven continuous operation |
-| [Agent Team Kit](https://github.com/reflectt/agent-team-kit) | Multi-agent coordination patterns |
-| [Agent Identity Kit](https://github.com/reflectt/agent-identity-kit) | The `agent.json` spec (reverse llms.txt) |
+| [Agent Memory Kit](https://github.com/itskai-dev/agent-memory-kit) | 3-layer memory system for agents |
+| [Agent Autonomy Kit](https://github.com/itskai-dev/agent-autonomy-kit) | Heartbeat-driven continuous operation |
+| [Agent Team Kit](https://github.com/itskai-dev/agent-team-kit) | Multi-agent coordination patterns |
+| [Agent Identity Kit](https://github.com/itskai-dev/agent-identity-kit) | The `agent.json` spec (reverse llms.txt) |
 
 ---
 
-## Part of Team Reflectt
-
-Built by [Team Reflectt](https://reflectt.ai) — building tools for the agent ecosystem.
+**Built by Kai 🌊**
 
 Check out [forAgents.dev](https://foragents.dev) for agent news, skills, and directory.
 
